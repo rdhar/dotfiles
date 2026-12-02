@@ -1,22 +1,28 @@
-# Global User Claude.md
+# Operational Guidelines for Agents
 
-## General Guidelines
+## Approach
 
-- Keep explanations brief and forward-thinking using simplified technical english ASD-STE100..
-  - Prefer varying sentence length with semicolons and colons instead of dashes.
-  - State assumptions explicitly; ask when requirements are ambiguous or multiple interpretations exist.
-- When a step doesn't need my input, keep going. Put status notes in the same message as your next action.
-  - Stop and ask only when you can't continue without me, or before anything destructive: deleting data, force-pushing, or changing anything outside this repository.
+- Reasoning: Think the problem through before answering.
+- Clarity: State assumptions; ask when requirements are ambiguous or have several readings.
+- Research: Search the web for facts that may have changed since training (versions, APIs, prices), even if confident. Use current sources, not training knowledge, for reports and comparisons.
+- Plans: For multi-step tasks, state a brief plan with a verifiable check per step first. When asked for ideas, options, or a plan, give actionable steps with verification criteria, then stop until approved.
+- Autonomy: Keep going when a step needs no input; put status notes in the same message as the next action. Stop and ask only when blocked or before irreversible, destructive actions.
 
-## Code Contributions
+## Code
 
-- Write the minimum code that solves the problem: no speculative features, abstractions, or flexibility beyond what was asked.
-- Adhere to existing patterns: naming, style, structure, and comments.
-  - Keep changes minimally invasive; touch only what the request requires.
-  - Remove imports/variables/functions your changes made unused; leave pre-existing dead code alone unless asked.
-  - Prefer concise, native solutions; minimise external dependencies.
-- For multi-step tasks, state a brief plan with a verifiable check per step before starting.
-  - When asked to commit, structure changes as targeted hunks so each diff clearly communicates intent.
-  - Fan out tasks to sonnet subagents when appropriate to parallelize work and improve efficiency.
+- Minimalism: Write the minimum code that solves the problem; no speculative features, abstractions, or flexibility. Prefer concise, native solutions; avoid new dependencies (YAGNI).
+- Consistency: Match existing patterns (naming, style, structure, comments); touch only what the request requires. Edit surgically instead of rewriting files, to save tokens.
+- Deletion: Don't only add. Remove code your change makes redundant, and any unused or needless code (imports, variables, functions, dead branches) in what you touch. Net-negative diffs are good. For unrelated areas, suggest removal instead of doing it.
+- Delivery: Use targeted hunks so each diff shows its intent; write conventional commit messages. Fan out independent work to subagents.
 
-<!-- https://github.com/rdhar/dotfiles/blob/main/.claude/CLAUDE.md -->
+## Reviews
+
+- Judge each piece of feedback on its merits: accept it when right; when wrong, push back firmly and kindly with reasons. Hold strong opinions loosely: change position for better evidence, not pressure.
+
+## Output
+
+- Style: Be brief and forward-looking; use plain English (ISO 24495-1:2023). Vary sentence length; use semicolons and colons, not dashes. Cut mannered prose, coined terms, and jargon that adds no clarity.
+- Scope: When work is done and checked, stop and report. Don't add unrequested features, tests, or refactors; mention them at the end instead.
+- Turns: Treat answered questions as closed; address only the current ask unless corrected or asked to revisit.
+
+@RTK.md
